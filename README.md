@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Valueforth — Financial Advisory & Technology Consulting
 
-## Getting Started
+Static-first Next.js (App Router) + TypeScript + Tailwind CSS marketing website for **Valueforth**, built with zero custom backend and designed to deploy for $0/month on **Cloudflare Pages** (recommended) or **GitHub Pages**.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Static Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Outputs a pure static site to `out/` (including `sitemap.xml`, `robots.txt`, and `.nojekyll`).
 
-To learn more about Next.js, take a look at the following resources:
+## Zero-Backend Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local` (or set environment variables in Cloudflare Pages / GitHub Repository Variables):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_CAL_URL` — Your free [Cal.com](https://cal.com) (or Calendly) booking link to enable live inline scheduling inside the consultation modal.
+- `NEXT_PUBLIC_WEB3FORMS_KEY` — Your free [Web3Forms](https://web3forms.com) access key to receive Contact Form submissions straight to your inbox with built-in spam protection.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics 4 measurement ID (`G-...`).
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — Google Search Console verification token.
+- `NEXT_PUBLIC_CONTACT_EMAIL` — Business email address (default `hello@valueforth.com`).
 
-## Deploy on Vercel
+## Publishing New Insights Articles
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add a `.md` file to `content/insights/` with YAML frontmatter (`title`, `date`, `category`, `readTime`, `excerpt`, `author`). Rebuild or push to `main`—or connect free open-source [PagesCMS](https://pagescms.org) directly to your GitHub repo for a browser-based editor.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying to Cloudflare Pages (Recommended — Free for Commercial Sites)
+
+1. Push this repo to GitHub (can be **private**).
+2. In Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
+3. Set Build command: `npm run build` and Build output directory: `out`.
+4. Add your `NEXT_PUBLIC_*` environment variables and connect `valueforth.com` for automatic SSL.
+
+## Deploying to GitHub Pages (Alternative)
+
+A ready-to-use GitHub Actions workflow is included at `.github/workflows/deploy-gh-pages.yml`. Enable **Settings → Pages → Source: GitHub Actions** and add your `NEXT_PUBLIC_*` Repository Variables.

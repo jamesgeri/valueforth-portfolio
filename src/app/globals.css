@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vf-navy: #101828;
+  --vf-navy-soft: #1d2939;
+  --vf-bg: #f8f9fb;
+  --vf-surface: #ffffff;
+  --vf-emerald: #087f5b;
+  --vf-emerald-dark: #066347;
+  --vf-emerald-tint: #ecfdf5;
+  --vf-slate: #667085;
+  --vf-slate-strong: #475467;
+  --vf-border: rgba(16, 24, 40, 0.08);
+  --vf-border-strong: rgba(16, 24, 40, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--vf-navy);
+  --color-navy-soft: var(--vf-navy-soft);
+  --color-canvas: var(--vf-bg);
+  --color-surface: var(--vf-surface);
+  --color-emerald-accent: var(--vf-emerald);
+  --color-emerald-dark: var(--vf-emerald-dark);
+  --color-emerald-tint: var(--vf-emerald-tint);
+  --color-slate-muted: var(--vf-slate);
+  --color-slate-strong: var(--vf-slate-strong);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--vf-bg);
+  color: var(--vf-navy);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--vf-bg);
+  color: var(--vf-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Subtle architectural grid background */
+.bg-vf-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-vf-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native <dialog> modal best practices (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(94vw, 680px);
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(16, 24, 40, 0.1);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--vf-navy);
+  box-shadow: 0 24px 64px -16px rgba(16, 24, 40, 0.28);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(16, 24, 40, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+/* Post-interaction native form validation (modern-web-guidance) */
+.vf-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 24, 40, 0.14);
+  background-color: #ffffff;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--vf-navy);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.vf-input:focus {
+  outline: none;
+  border-color: var(--vf-navy);
+  box-shadow: 0 0 0 3px rgba(16, 24, 40, 0.08);
+}
+
+.vf-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b42318;
+  background-color: #fef3f2;
+}
+
+.vf-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--vf-emerald);
+}
+
+.vf-error-msg {
+  display: none;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: #b42318;
+  line-height: 1.4;
+}
+
+.vf-input:is(:user-invalid, .user-invalid-fallback) + .vf-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle telemetry flow animation */
+@keyframes vf-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vf-pulse-soft {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-vf-flow {
+  animation: vf-dash-flow 2.8s linear infinite;
+}
+
+.animate-vf-pulse {
+  animation: vf-pulse-soft 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Editorial prose styling for Insights articles */
+.vf-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--vf-navy);
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  letter-spacing: -0.02em;
+}
+
+.vf-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--vf-navy);
+  margin-top: 1.875rem;
+  margin-bottom: 0.625rem;
+}
+
+.vf-prose p {
+  color: var(--vf-slate-strong);
+  line-height: 1.78;
+  margin-bottom: 1.25rem;
+  font-size: 1.03125rem;
+}
+
+.vf-prose ul, .vf-prose ol {
+  margin-bottom: 1.4rem;
+  padding-left: 1.35rem;
+  color: var(--vf-slate-strong);
+}
+
+.vf-prose ul {
+  list-style-type: disc;
+}
+
+.vf-prose ol {
+  list-style-type: decimal;
+}
+
+.vf-prose li {
+  margin-bottom: 0.55rem;
+  line-height: 1.7;
+}
+
+.vf-prose strong {
+  color: var(--vf-navy);
+  font-weight: 600;
+}
+
+.vf-prose blockquote {
+  border-left: 2px solid var(--vf-emerald);
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.75rem 0;
+  color: var(--vf-navy);
+  font-style: normal;
+}
+
+.vf-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-vf-flow,
+  .animate-vf-pulse {
+    animation: none;
+  }
 }
